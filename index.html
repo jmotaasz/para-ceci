@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <title>Eu e Você ♡</title>
+  <style>
+    :root{--pink:#fff0f4;--rose:#f7c5d2;--red:#bd3458;--deep:#84243f;--ink:#633344}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff8fa,#ffe8ef);min-height:100vh}
+    button,input{font:inherit}
+    .screen{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center}
+    .screen.active{display:flex}
+    .panel{width:min(720px,100%);background:#ffffffd9;border:1px solid #f4cbd6;border-radius:26px;padding:clamp(24px,5vw,48px);text-align:center;box-shadow:0 18px 60px #9f36501c}
+    .eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;color:#b85a75;text-transform:uppercase}
+    h1{font-size:clamp(34px,7vw,58px);font-weight:normal;color:var(--deep);margin:14px 0}
+    h2{font-size:clamp(26px,5vw,38px);font-weight:normal;color:var(--deep)}
+    p{font-size:17px;line-height:1.75}
+    .heart{font-size:42px;color:var(--red);margin:8px}
+    .muted{color:#a46c7c;font:13px Arial,sans-serif}
+    input{width:100%;padding:16px;border:1px solid #e8b6c5;border-radius:13px;text-align:center;letter-spacing:3px;background:#fff9fb;color:var(--deep);outline:none}
+    button{border:0;border-radius:999px;background:var(--red);color:white;padding:14px 25px;cursor:pointer;transition:.2s}
+    button:hover{transform:translateY(-2px);background:var(--deep)}
+    .secondary{background:#f8dce5;color:var(--deep)}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+    .error{color:#b42345;min-height:22px;font:13px Arial,sans-serif}
+    .nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .nav button{font:12px Arial,sans-serif;padding:10px 15px}
+    .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+    .photo-grid img{width:100%;height:220px;object-fit:cover;border-radius:16px;background:#fae0e8;border:1px solid #f0c4d1}
+    .note{background:#fff7fa;border-left:3px solid var(--rose);padding:16px 20px;text-align:left;border-radius:10px;margin:18px 0}
+    .big-question{font-size:clamp(27px,6vw,46px);line-height:1.3}
+    .floating{position:fixed;pointer-events:none;opacity:.5;animation:float 9s linear infinite;z-index:0}
+    @keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(240deg)}}
+    .panel{position:relative;z-index:1}
+    @media(max-width:520px){.photo-grid img{height:150px}.panel{padding:25px 19px}}
+  </style>
+</head>
+<body>
+  <div class="floating" style="left:8%;font-size:22px">♡</div>
+  <div class="floating" style="left:83%;font-size:28px;animation-delay:3s">♥</div>
+
+  <main>
+    <section class="screen active" id="access">
+      <div class="panel">
+        <div class="heart">♡</div>
+        <div class="eyebrow">Um pequeno presente, só para você</div>
+        <h1>Eu e Você</h1>
+        <p>Preparei um pequeno lugar para nós.<br>Mas primeiro, você tem que descobrir a senha.</p>
+        <p class="muted">DICA: O DIA QUE A GENTE SE FALOU PELA 1 VEZ.</p>
+        <input id="code" inputmode="numeric" autocomplete="off" placeholder="DDMM" maxlength="8" aria-label="Código de acesso">
+        <div class="error" id="error"></div>
+        <div class="actions"><button onclick="unlock()">Desbloquear ♡</button></div>
+        <p class="muted">Uma história feita com carinho.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="welcome">
+      <div class="panel">
+        <div class="eyebrow">VOCÊ CONSEGUIU!</div><div class="heart">♥</div>
+        <h1>Você entrou.</h1>
+        <p>Agora esquece o mundo lá fora.<br>Esta pequena experiência é só sua.</p>
+        <div class="actions">
+          <button onclick="startMusic()">Começar com música ♫</button>
+          <button class="secondary" onclick="show('story')">Entrar sem música</button>
+        </div>
+        <p class="muted">Pode desligar ou voltar a ligar a música quando quiser.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="story">
+      <div class="panel">
+        <div class="eyebrow">CAPÍTULO UM.</div>
+        <h2>Onde a nossa história começou</h2>
+        <p>Às vezes, as coisas mais bonitas começam de uma forma simples. E, sem eu perceber bem quando, você começou a tornar os meus dias mais especiais.</p>
+        <div class="note">Desde o primeiro dia que a gente trocou as primeiras palavras, eu nunca imaginei o quão especial você poderia se tornar para mim. </div>
+        <div class="nav"><button onclick="show('memories')">Continuar →</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="memories">
+      <div class="panel">
+        <div class="eyebrow">CAPÍTULO DOIS.</div>
+        <h2>Pequenos momentos, grandes significados</h2>
+        <p>Algumas recordações que guardo com carinho.</p>
+        <div class="photo-grid">
+          <img src="foto1.jpg" alt="A Primeira Conversa">
+          <img src="foto2.jpg" alt="O Primeiro Textinho">
+        </div>
+        <div class="note">Esses dois momentos parecem simples, mas significam muito para mim</div>
+        <div class="nav"><button class="secondary" onclick="show('story')">← Voltar</button><button onclick="show('reasons')">Continuar →</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="reasons">
+      <div class="panel">
+        <div class="eyebrow">CAPÍTULO TRÊS.</div>
+        <h2>Algumas das razões</h2>
+        <p>Gosto do seu jeito encantador.</p>
+        <p>Gosto das conversas que parecem nunca acabar.</p>
+        <p>Gosto de como você consegue tornar um dia normal num dia especial.</p>
+        
+        <div class="nav"><button onclick="show('letter')">Há algo que preciso te dizer →</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="letter">
+      <div class="panel">
+        <div class="eyebrow">UMA CARTA PARA VOCÊ.</div>
+        <div class="heart">♡</div>
+        <h2>Antes da última pergunta...</h2>
+        <p>Queria começar por falar o quanto eu te amo e te admiro, você é uma das melhores pessoas que eu ja conheci. Você é engraçada, bonita, responsa, carinhosa, eu admiro demais essa pessoa incrivel que você é. Meu amor por vc jamais poderá ser escrito, falado, ou medido, pois cada dia ele aumenta. Eu sou extremamente apaixonado por vc, se algum dia eu falei que não te amava, eu estava mentindo, porque eu te amo e sempre te amarei. Quero poder construir uma família do seu lado, dormir do seu lado, acordar do seu lado, envelhecer do seu lado, morrer do seu lado, quero passar o resto da minha vida, do seu lado, porque eu te amo.</p>
+        <p>Não quero apressar nada. Só quero ser sincero com você e mostrar o quão importante e especial você é pra mim.</p>
+        <div class="actions"><button onclick="show('proposal')">Abrir a última surpresa ♡</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="proposal">
+      <div class="panel">
+        <div class="eyebrow">O COMEÇO DE ALGO BONITO.</div>
+        <div class="heart">♥</div>
+        <h1 class="big-question">Quer namorar comigo?</h1>
+        <p>Quero construir uma história de amor com você e do seu lado, se ainda não estiver preparada, eu te espero.</p>
+        <div class="actions">
+          <button onclick="yes()">Sim, quero! ♡</button>
+          <button class="secondary" onclick="show('letter')">Quero reler a carta</button>
+        </div>
+        <p class="muted" id="answer"></p>
+      </div>
+    </section>
+  </main>
+
+  <audio id="music" src="musica.mp3" loop preload="none"></audio>
+  <script>
+    // MUDA O CÓDIGO ABAIXO para a data escolhida no formato DDMM.
+    // Exemplo: 14 de fevereiro de 2026 = 14022026
+    const SECRET_CODE = "2907";
+
+    function show(id){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function unlock(){
+      const entered=document.getElementById('code').value.replace(/\D/g,'');
+      if(entered===SECRET_CODE){
+        document.getElementById('error').textContent='';
+        show('welcome');
+      }else{
+        document.getElementById('error').textContent='Hmm... tenta lembrar da nossa data especial. ♡';
+      }
+    }
+    document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+    function startMusic(){
+      const audio=document.getElementById('music');
+      audio.play().then(()=>show('story')).catch(()=>{alert('Não foi possível iniciar a música. Confirma se adicionaste o ficheiro musica.mp3.');show('story')});
+    }
+    function yes(){
+      document.getElementById('answer').textContent='Você fez deste momento uma memória que vou guardar com muito carinho. ❤️';
+    }
+  </script>
+</body>
+</html>
